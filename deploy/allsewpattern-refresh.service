@@ -12,7 +12,7 @@ EnvironmentFile=/opt/allsewpattern/.env
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PYTHONUNBUFFERED=1
 Environment=CATALOG_REFRESH_CONCURRENCY=3
-Environment=CATALOG_SOURCE_TIMEOUT_SECONDS=1800
+Environment=CATALOG_SOURCE_TIMEOUT_SECONDS=3600
 ExecStart=/usr/bin/flock -n /opt/allsewpattern/data/refresh.lock /opt/allsewpattern/.venv/bin/python -m app.refresh
 TimeoutStartSec=24h
 Nice=10
