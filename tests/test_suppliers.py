@@ -27,9 +27,9 @@ class SupplierTests(unittest.TestCase):
 
     def test_inventory_has_unique_sources_and_repurposed_domains_are_hidden(self):
         definitions=supplier_definitions()
-        self.assertEqual(len(definitions),90);self.assertEqual(len({d['source'] for d in definitions}),90)
+        self.assertEqual(len(definitions),111);self.assertEqual(len({d['source'] for d in definitions}),111)
         public=self.client.get('/api/suppliers').json()
-        self.assertEqual(len(public),88)
+        self.assertEqual(len(public),107)
         self.assertNotIn('andrianova_pattern',{p['source'] for p in public})
         self.assertNotIn('sew_garmentfactory',{p['source'] for p in public})
         mary=next(p for p in public if p['source']=='marymake')
@@ -39,7 +39,7 @@ class SupplierTests(unittest.TestCase):
         meta=self.client.get('/api/meta').json()
         self.assertEqual({f['key'] for f in meta['ui']['filters'] if f['enabled']},set(FILTERS)-{'is_new'})
         self.assertEqual({m['key'] for m in meta['ui']['menu'] if m['enabled']},set(MENUS))
-        self.assertEqual(meta['supplier_count'],88)
+        self.assertEqual(meta['supplier_count'],107)
         for item in meta['ui']['filters']:
             if item['key']=='is_knit':item['enabled']=False
         WebCatalogRepository(self.db).save_settings(meta['ui'])
@@ -85,3 +85,62 @@ class SupplierTests(unittest.TestCase):
         self.assertEqual(self.repo.get_product(1).category,'Сумки и рюкзаки')
         self.assertEqual(self.client.get('/api/products/1').json()['category'],'Аксессуары')
         self.assertEqual(normalize_product_category('Аксессуары','Берет Рика'),'Аксессуары')
+
+    def test_client_directory_replaces_names_and_hides_removed_without_deleting_products(self):
+        from app.suppliers import DIRECTORY_REVISION
+        self.repo.upsert_many([ParsedProduct(source='neovima',source_product_id='old',name='Платье',
+                              product_url='https://neovima.com/old')])
+        product_id=self.repo.get_product(1).id
+        with self.db.connect() as db:
+            db.execute('DELETE FROM settings WHERE key=?',(DIRECTORY_REVISION,))
+            db.execute("UPDATE sources SET display_name='One Pattern' WHERE name='helenpatterns'")
+            db.execute("UPDATE sources SET enabled=1 WHERE name IN ('neovima','vikroim')")
+            db.execute('INSERT INTO favorites(user_id,product_id) VALUES(42,?)',(product_id,))
+        self.db.initialize()
+        public=self.client.get('/api/suppliers').json();sources={s['source']:s for s in public}
+        self.assertEqual(len(sources),107)
+        self.assertNotIn('neovima',sources);self.assertNotIn('vikroim',sources)
+        self.assertEqual(sources['helenpatterns']['name'],'Helenpatterns')
+        self.assertEqual(sources['bragar']['name'],'Bragar ATELIER')
+        self.assertEqual(sources['fancysmth']['name'],'OHSEWFANCY')
+        self.assertEqual(self.client.get('/api/products?source=neovima').json()['total'],0)
+        self.assertEqual(self.client.get('/api/meta').json()['supplier_count'],107)
+        with self.db.connect() as db:
+            self.assertEqual(db.execute('SELECT id FROM products WHERE source=?',('neovima',)).fetchone()[0],product_id)
+            self.assertEqual(db.execute('SELECT COUNT(*) FROM favorites').fetchone()[0],1)
+
+    def test_new_directory_entries_have_client_links_and_explicit_specializations(self):
+        rows={s['source']:s for s in self.client.get('/api/suppliers').json()}
+        for source,url,kind in [('enfile','https://enfile.ru','bags'),
+                                ('lni_patterns','https://lni-patterns.ru','bags'),
+                                ('milkyclouds','https://milkycloud.ru','kids'),
+                                ('atelier_pattern','https://atelierpattern.com','lingerie'),
+                                ('shvejnikoff_kids','https://shvejnikoff.shop','kids'),
+                                ('natalyfox','https://taplink.cc/_natalyfox_','general')]:
+            self.assertEqual((rows[source]['base_url'],rows[source]['specialization']),(url,kind))
+        self.assertEqual(rows['enfile']['products'],0)
+        from app.providers.registry import available_providers
+        self.assertNotIn('enfile',available_providers())
+        self.assertNotIn('neovima',available_providers())
+        self.assertNotIn('vikroim',available_providers())
+
+    def test_client_migration_runs_once_and_preserves_later_admin_edits(self):
+        with self.db.connect() as db:
+            db.execute("UPDATE sources SET display_name='Моё название',enabled=0 WHERE name='enfile'")
+            db.execute("INSERT INTO sources(name,display_name,base_url,enabled) VALUES('custom','Мой сайт','https://example.com',1)")
+        self.db.initialize();self.db.initialize()
+        with self.db.connect() as db:
+            row=db.execute("SELECT display_name,enabled FROM sources WHERE name='enfile'").fetchone()
+            self.assertEqual(tuple(row),('Моё название',0))
+            self.assertEqual(db.execute("SELECT enabled FROM sources WHERE name='custom'").fetchone()[0],1)
+
+    def test_removed_source_hidden_from_telegram_service_but_raw_product_is_preserved(self):
+        import asyncio
+        from app.services.catalog import CatalogService
+        self.repo.upsert_many([ParsedProduct(source='neovima',source_product_id='history',name='Платье',
+                              product_url='https://neovima.com/old')])
+        service=CatalogService(self.repo)
+        self.assertEqual(asyncio.run(service.get_products()),[])
+        self.assertEqual(asyncio.run(service.count_products()),0)
+        self.assertIsNone(asyncio.run(service.get_product(1)))
+        self.assertIsNotNone(self.repo.get_product(1))

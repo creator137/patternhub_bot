@@ -440,7 +440,7 @@ class CatalogHandlerTests(unittest.IsolatedAsyncioTestCase):
         await show_brands(message, self.service)
 
         keyboard_text = str(message.answer.await_args.kwargs["reply_markup"])
-        self.assertIn("VikiSews", keyboard_text)
+        self.assertIn("Vikisews", keyboard_text)
         self.assertIn("Grasser", keyboard_text)
 
     async def test_brand_section_shows_fast_filter_buttons(self) -> None:

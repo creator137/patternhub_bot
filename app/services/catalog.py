@@ -189,7 +189,7 @@ class CatalogService:
         )
 
     async def get_product(self, product_id: int) -> Product | None:
-        return await asyncio.to_thread(self.repository.get_product, product_id)
+        return await asyncio.to_thread(self.repository.get_product, product_id, public=True)
 
     async def save_product_photo_file_id(
         self,

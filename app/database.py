@@ -228,6 +228,9 @@ class Database:
                 )
             """)
 
+            from app.suppliers import synchronize_client_directory
+            synchronize_client_directory(connection)
+
     def _migrate_product_identity(self) -> None:
         """Replace URL-wide uniqueness with a fallback-only constraint.
 

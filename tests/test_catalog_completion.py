@@ -45,7 +45,7 @@ def fetch(cls,routes,config=None,**kwargs):
 
 class CatalogCompletionTests(unittest.TestCase):
     def test_every_enabled_supplier_has_a_real_provider(self):
-        self.assertEqual(len(available_providers()),88)
+        self.assertEqual(len(available_providers()),86)
         for source in available_providers():self.assertEqual(create_provider(source).source,source)
 
     def test_marymake_options_are_not_sale_or_duplicate(self):

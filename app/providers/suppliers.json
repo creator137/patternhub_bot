@@ -1,13 +1,14 @@
 [
   {
     "source": "vikisews",
-    "display_name": "VikiSews",
+    "display_name": "Vikisews",
     "base_url": "https://vikisews.com",
     "catalog_url": "https://vikisews.com",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "existing"
+    "adapter": "existing",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "grasser",
@@ -17,7 +18,8 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "existing"
+    "adapter": "existing",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "helpersew",
@@ -27,7 +29,8 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "existing"
+    "adapter": "existing",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "elina_patykova",
@@ -37,28 +40,31 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "mamashilamalishu",
-    "display_name": "мама шила малышу",
+    "display_name": "Мама шила малышу",
     "base_url": "https://mamashilamalishu.ru",
     "catalog_url": "https://mamashilamalishu.ru/vykrojki",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "october",
-    "max_pages": 2500
+    "max_pages": 2500,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "shapeinspace",
-    "display_name": "shape in space",
+    "display_name": "Shape in Space",
     "base_url": "https://shapeinspace.ru",
     "catalog_url": "https://shapeinspace.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "shape"
+    "adapter": "shape",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "laforme",
@@ -71,7 +77,8 @@
     "adapter": "woo_store",
     "robots_allow": [
       "/wp-json/wc/store/v1/products(?:\\?.*)?"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "elenapatternstudio",
@@ -83,31 +90,34 @@
     "verified_on": "2026-10-28",
     "adapter": "wordpress_sitemap",
     "max_pages": 2000,
-    "sitemap_url": "https://elenapatternstudio.ru/sitemap.xml"
+    "sitemap_url": "https://elenapatternstudio.ru/sitemap.xml",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "studio_yusupova",
-    "display_name": "Studio Yusupova",
+    "display_name": "Studio.Yusupova",
     "base_url": "https://studio-yusupova.ru",
     "catalog_url": "https://studio-yusupova.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "existing"
+    "adapter": "existing",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "sewitnow",
-    "display_name": "SewItNow",
+    "display_name": "Sew It Now",
     "base_url": "https://sewitnow.ru",
     "catalog_url": "https://sewitnow.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "existing"
+    "adapter": "existing",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "patterneasy",
-    "display_name": "Выкройки легко",
+    "display_name": "Выкройки-Легко",
     "base_url": "https://patterneasy.com",
     "catalog_url": "https://patterneasy.com/tags",
     "specialization": "general",
@@ -116,7 +126,8 @@
     "adapter": "patterneasy",
     "robots_allow": [
       "/tags\\?page=\\d+"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "elena_plenkina",
@@ -127,7 +138,8 @@
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "woo_store",
-    "page_size": 20
+    "page_size": 20,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "your_tailor",
@@ -140,17 +152,19 @@
     "adapter": "vigbo",
     "robots_allow": [
       "/patterns/?\\?page=\\d+"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lekamarket",
-    "display_name": "Лекамаркет",
+    "display_name": "ЛекаМаркет",
     "base_url": "https://lekamarket.ru",
     "catalog_url": "https://lekamarket.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "yousewdress",
@@ -160,21 +174,23 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "tvorilkamom",
-    "display_name": "Творилка",
+    "display_name": "Tvorilka mom",
     "base_url": "https://tvorilkamom.ru",
     "catalog_url": "https://tvorilkamom.ru/shop/",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_html"
+    "adapter": "woo_html",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "burdastyle",
-    "display_name": "Бурда",
+    "display_name": "BurdaStyle.ru",
     "base_url": "https://burdastyle.ru",
     "catalog_url": "https://burdastyle.ru/vikroyki/?per-page=96",
     "specialization": "general",
@@ -187,21 +203,23 @@
       "/(?:vikroyki|vykrojki|store)/[^?]*\\?(?:page|per-page)=.*"
     ],
     "http_timeout": 90,
-    "crawl_checkpoint": "data/provider_crawls/burdastyle"
+    "crawl_checkpoint": "data/provider_crawls/burdastyle",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lokopatterns",
-    "display_name": "Loko pattern",
+    "display_name": "Loko Patterns",
     "base_url": "https://lokopatterns.ru",
     "catalog_url": "https://lokopatterns.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "loko"
+    "adapter": "loko",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "shkatulka_sew",
-    "display_name": "шкатулка выкройки",
+    "display_name": "Шкатулка",
     "base_url": "https://shkatulka-sew.ru",
     "catalog_url": "https://shkatulka-sew.ru/pattern/",
     "specialization": "general",
@@ -211,17 +229,19 @@
     "robots_allow": [
       "/pattern/\\?page=\\d+"
     ],
-    "max_pages": 1500
+    "max_pages": 1500,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "ansews",
-    "display_name": "Ansews",
+    "display_name": "AnSews",
     "base_url": "https://ansews.ru",
     "catalog_url": "https://ansews.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "ansews"
+    "adapter": "ansews",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "vselekala",
@@ -231,51 +251,56 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_html"
+    "adapter": "woo_html",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "pa2tern",
     "display_name": "PA2TERN",
     "base_url": "https://pa2tern.com",
     "catalog_url": "https://pa2tern.com",
-    "specialization": "general",
+    "specialization": "lingerie",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "patternclo",
-    "display_name": "ПатернКло",
+    "display_name": "PatternClo",
     "base_url": "https://patternclo.ru",
     "catalog_url": "https://patternclo.ru/catalog/",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "bitrix_catalog"
+    "adapter": "bitrix_catalog",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "helenpatterns",
-    "display_name": "One Pattern",
+    "display_name": "Helenpatterns",
     "base_url": "https://helenpatterns.ru",
     "catalog_url": "https://helenpatterns.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lebovi",
-    "display_name": "Lebovi выкройки",
+    "display_name": "LEBOVI",
     "base_url": "https://lebovi.by",
     "catalog_url": "https://lebovi.by",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "easysew",
-    "display_name": "Easy sews",
+    "display_name": "Easysew",
     "base_url": "https://easysew.info",
     "catalog_url": "https://easysew.info/catalogy/1/",
     "specialization": "general",
@@ -293,31 +318,34 @@
         "/catalogy/3/"
       ]
     },
-    "enrich_details": true
+    "enrich_details": true,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "dress_layout",
-    "display_name": "Dress you",
+    "display_name": "Dress Layout",
     "base_url": "https://dress-layout.ru",
     "catalog_url": "https://dress-layout.ru/sale",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lspatterns",
-    "display_name": "lspatterns.ru",
+    "display_name": "LS Patterns",
     "base_url": "https://lspatterns.ru",
     "catalog_url": "https://lspatterns.ru/collection/vse-vykroyki/",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "bitrix_catalog"
+    "adapter": "bitrix_catalog",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "wanttosew",
-    "display_name": "Хочу шить",
+    "display_name": "Хочу Шить",
     "base_url": "https://wanttosew.ru",
     "catalog_url": "https://wanttosew.ru/vykrojki/",
     "specialization": "general",
@@ -329,17 +357,19 @@
     "robots_allow": [
       "/(?:vikroyki|vykrojki|store)/[^?]*\\?(?:page|per-page)=.*"
     ],
-    "detail_prices": true
+    "detail_prices": true,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "sew_light",
-    "display_name": "sew-light.com",
+    "display_name": "SewLight",
     "base_url": "https://sew-light.com",
     "catalog_url": "https://sew-light.com",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "sewfreedom",
@@ -365,18 +395,20 @@
       "/zhenschinam/": "Женские выкройки",
       "/detyam/": "Детские выкройки",
       "/muzhchinam/": "Мужские выкройки"
-    }
+    },
+    "listed_on": "2026-12-14"
   },
   {
     "source": "tailorgirl",
-    "display_name": "Рыбчинская",
+    "display_name": "Tailor Girl",
     "base_url": "https://tailorgirl.net",
     "catalog_url": "https://tailorgirl.net/sew-patterns",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "tilda_api",
-    "public_api_authorized": true
+    "public_api_authorized": true,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "sewlevel",
@@ -396,38 +428,42 @@
       "/zhenskie/": "Женские выкройки",
       "/detskie/": "Детские выкройки",
       "/muzhskie/": "Мужские выкройки"
-    }
+    },
+    "listed_on": "2026-12-14"
   },
   {
     "source": "latelye",
-    "display_name": "Латели",
+    "display_name": "Latelye",
     "base_url": "https://latelye.ru",
     "catalog_url": "https://latelye.ru/mod-p.php",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "lekala_legacy",
-    "max_pages": 5000
+    "max_pages": 5000,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "onesews",
-    "display_name": "onesews.com",
+    "display_name": "Onesews",
     "base_url": "https://onesews.com",
     "catalog_url": "https://onesews.com",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "bragar",
-    "display_name": "Диана Брагар",
+    "display_name": "Bragar ATELIER",
     "base_url": "https://bragar.shop",
     "catalog_url": "https://bragar.shop",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "yasew",
@@ -437,11 +473,12 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "bitrix_catalog"
+    "adapter": "bitrix_catalog",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "skroila",
-    "display_name": "Скроила",
+    "display_name": "Skroila",
     "base_url": "https://www.skroila.ru",
     "catalog_url": "https://www.skroila.ru",
     "specialization": "general",
@@ -450,17 +487,19 @@
     "adapter": "woo_store",
     "robots_allow": [
       "/wp-json/wc/store/v1/products(?:\\?.*)?"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "kaminskaya_sews",
-    "display_name": "Каминская",
+    "display_name": "Kaminskaya Sews",
     "base_url": "https://kaminskaya-sews.ru",
     "catalog_url": "https://kaminskaya-sews.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "selftailor",
@@ -472,7 +511,8 @@
     "verified_on": "2026-10-28",
     "adapter": "wordpress_sitemap",
     "sitemap_url": "https://selftailor.ru/sitemap_index.xml",
-    "max_pages": 3000
+    "max_pages": 3000,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "sewniverse",
@@ -482,41 +522,45 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_html"
+    "adapter": "woo_html",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "katie_patterns",
-    "display_name": "Кейт pattern",
+    "display_name": "Katie Patterns",
     "base_url": "https://katie-patterns.ru",
     "catalog_url": "https://katie-patterns.ru/shop",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "whitewaterdress",
-    "display_name": "Whitewater",
+    "display_name": "White Water Dress",
     "base_url": "https://whitewaterdress.ru",
     "catalog_url": "https://whitewaterdress.ru/catalog",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "mintmoon",
-    "display_name": "Mint mom",
+    "display_name": "MINT MOON",
     "base_url": "https://mintmoon.ru",
     "catalog_url": "https://mintmoon.ru/",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "vikroyki_katya_mkhitaryan",
-    "display_name": "Катя Мхитарян",
+    "display_name": "Выкройки от Кати Мхитарян",
     "base_url": "https://vikroyki-katya-mkhitaryan.ru",
     "catalog_url": "https://vikroyki-katya-mkhitaryan.ru",
     "specialization": "general",
@@ -535,7 +579,8 @@
       "/muzhskie-vykrojki",
       "/detskie-vykrojki",
       "/vykrojki-dlya-sobak"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "wantandsew",
@@ -560,32 +605,35 @@
         "/catalog/bazovye_lekala/",
         "/catalog/vykroyki_dlya_mladentsev_/"
       ]
-    }
+    },
+    "listed_on": "2026-12-14"
   },
   {
     "source": "kapsulestore",
-    "display_name": "kapsulestore",
+    "display_name": "KapsuleStore",
     "base_url": "https://kapsulestore.ru",
     "catalog_url": "https://kapsulestore.ru/catalog/",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "bitrix_catalog"
+    "adapter": "bitrix_catalog",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "leko_mail",
-    "display_name": "leko mail",
+    "display_name": "ВЫКРОЙКИ ЛЕКАЛА (Leko)",
     "base_url": "https://leko-mail.ru",
     "catalog_url": "https://leko-mail.ru/mod-p.php",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "lekala_legacy",
-    "max_pages": 5000
+    "max_pages": 5000,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "sew_lane",
-    "display_name": "sew-line",
+    "display_name": "Переулок швейный",
     "base_url": "https://sew-lane.ru",
     "catalog_url": "https://sew-lane.ru",
     "specialization": "general",
@@ -597,119 +645,131 @@
     "crawl_checkpoint": "data/provider_crawls/sew_lane",
     "robots_allow": [
       "/wp-json/wp/v2/(?:posts|media)\\?.*"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "vikroy_ka",
-    "display_name": "vikroy-ka.ru",
+    "display_name": "Vikroy-ka.ru",
     "base_url": "https://vikroy-ka.ru",
     "catalog_url": "https://vikroy-ka.ru/pattern/models/",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "bitrix_catalog"
+    "adapter": "bitrix_catalog",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "mialine",
-    "display_name": "mialine",
+    "display_name": "Mia Line",
     "base_url": "https://mialine.ru",
     "catalog_url": "https://mialine.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "wmtailorschool",
-    "display_name": "Дмитрий Зорин",
+    "display_name": "Школа Дмитрия Зорина",
     "base_url": "https://wmtailorschool.ru",
     "catalog_url": "https://wmtailorschool.ru/product-category/vykrojki/",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_html"
+    "adapter": "woo_html",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "ivahm_patterns",
-    "display_name": "ivahm-patterns",
+    "display_name": "Ivahm Patterns",
     "base_url": "https://ivahm-patterns.ru",
     "catalog_url": "https://ivahm-patterns.ru/shop",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "oldem_sew",
-    "display_name": "oldem-sew.ru",
+    "display_name": "Oldem Sew",
     "base_url": "https://oldem-sew.ru",
     "catalog_url": "https://oldem-sew.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "tifinapatterns",
-    "display_name": "tifinapatterns",
+    "display_name": "Tifina Patterns",
     "base_url": "https://tifinapatterns.ru",
     "catalog_url": "https://tifinapatterns.ru/shop/all",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "belenochka",
-    "display_name": "belenochka",
+    "display_name": "Беленочка",
     "base_url": "https://belenochka.ru",
     "catalog_url": "https://belenochka.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "wordpress_sitemap",
-    "sitemap_url": "https://belenochka.ru/wp-sitemap.xml"
+    "sitemap_url": "https://belenochka.ru/wp-sitemap.xml",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lubimchiki_style",
-    "display_name": "lubimchiki-style.ru",
+    "display_name": "Любимчики",
     "base_url": "https://lubimchiki-style.ru",
     "catalog_url": "https://lubimchiki-style.ru/patterns",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "baysews",
-    "display_name": "baysews",
+    "display_name": "Baysews",
     "base_url": "https://baysews.ru",
     "catalog_url": "https://baysews.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "seweeasy",
-    "display_name": "соу изи",
+    "display_name": "Seweeasy",
     "base_url": "https://seweeasy.com",
     "catalog_url": "https://seweeasy.com",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_extended"
+    "adapter": "tilda_extended",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "masterskayakorol",
-    "display_name": "masterskayakorol.ru",
+    "display_name": "Выкройки Маши Король",
     "base_url": "https://masterskayakorol.ru",
     "catalog_url": "https://masterskayakorol.ru/catalog",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "tilda_api",
-    "public_api_authorized": true
+    "public_api_authorized": true,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "andrianova_pattern",
@@ -720,27 +780,29 @@
     "enabled": false,
     "verified_on": "2026-10-28",
     "adapter": null,
-    "note": "Домен переиспользован: текущее содержимое не относится к выкройкам."
+    "note": "Отсутствует в актуальном списке клиента от 14.12.2026; скрыт, история сохранена."
   },
   {
     "source": "settembre",
-    "display_name": "settembre.ru",
+    "display_name": "Settembre",
     "base_url": "https://settembre.ru",
     "catalog_url": "https://settembre.ru/magazin/vykrojki",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "aurorasew",
-    "display_name": "aurorasew.ru",
+    "display_name": "AURORA SEW",
     "base_url": "https://aurorasew.ru",
     "catalog_url": "https://aurorasew.ru/shop",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "neovima",
@@ -748,9 +810,10 @@
     "base_url": "https://neovima.com",
     "catalog_url": "https://neovima.com/patterns/",
     "specialization": "general",
-    "enabled": true,
+    "enabled": false,
     "verified_on": "2026-10-28",
-    "adapter": "woo_html"
+    "adapter": "woo_html",
+    "note": "Отсутствует в актуальном списке клиента от 14.12.2026; скрыт, история сохранена."
   },
   {
     "source": "vikroim",
@@ -758,7 +821,7 @@
     "base_url": "https://vikroim.ru",
     "catalog_url": "https://vikroim.ru",
     "specialization": "general",
-    "enabled": true,
+    "enabled": false,
     "verified_on": "2026-10-28",
     "adapter": "wordpress_posts",
     "max_pages": 1000,
@@ -766,57 +829,63 @@
     "crawl_checkpoint": "data/provider_crawls/vikroim",
     "robots_allow": [
       "/wp-json/wp/v2/(?:posts|media)\\?.*"
-    ]
+    ],
+    "note": "Отсутствует в актуальном списке клиента от 14.12.2026; скрыт, история сохранена."
   },
   {
     "source": "unikroj",
-    "display_name": "unikroj.ru",
+    "display_name": "UNIKROJ.RU",
     "base_url": "https://unikroj.ru",
     "catalog_url": "https://unikroj.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "angela_molodets",
-    "display_name": "angela-molodets.ru",
+    "display_name": "Анжела Молодец",
     "base_url": "https://angela-molodets.ru",
     "catalog_url": "https://angela-molodets.ru/shop",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "starkova_art",
-    "display_name": "starkova-art.ru",
+    "display_name": "STARKOVA ART",
     "base_url": "https://starkova-art.ru",
     "catalog_url": "https://starkova-art.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "morozovamarie",
-    "display_name": "morozovamarie.ru",
+    "display_name": "Morozova Marie",
     "base_url": "https://morozovamarie.ru",
     "catalog_url": "https://morozovamarie.ru/shop/vse",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "shveyaholic",
-    "display_name": "shveyaholic.ru",
+    "display_name": "Shveyaholic",
     "base_url": "https://shveyaholic.ru",
     "catalog_url": "https://shveyaholic.ru/catalog",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "sew_garmentfactory",
@@ -827,21 +896,22 @@
     "enabled": false,
     "verified_on": "2026-10-28",
     "adapter": null,
-    "note": "Домен переиспользован: текущее содержимое не относится к выкройкам."
+    "note": "Отсутствует в актуальном списке клиента от 14.12.2026; скрыт, история сохранена."
   },
   {
     "source": "modeliruishey",
-    "display_name": "моделирую и шью",
+    "display_name": "Modelirui shey",
     "base_url": "https://modeliruishey.ru",
     "catalog_url": "https://modeliruishey.ru/shop",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "tashamorozova",
-    "display_name": "tashamorozova",
+    "display_name": "Таша Морозова",
     "base_url": "https://tashamorozova.ru",
     "catalog_url": "https://tashamorozova.ru/pattern",
     "specialization": "general",
@@ -849,21 +919,23 @@
     "verified_on": "2026-10-28",
     "adapter": "tilda_extended",
     "discovery": "static_catalog",
-    "static_product_pattern": "^/[^/]+_pattern$"
+    "static_product_pattern": "^/[^/]+_pattern$",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "all_sew",
-    "display_name": "all-sew",
+    "display_name": "All-sew",
     "base_url": "https://all-sew.ru",
     "catalog_url": "https://all-sew.ru/shop/all",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "fancysmth",
-    "display_name": "fancysmth",
+    "display_name": "OHSEWFANCY",
     "base_url": "https://fancysmth.com",
     "catalog_url": "https://fancysmth.com",
     "specialization": "general",
@@ -872,17 +944,19 @@
     "adapter": "tilda_extended",
     "category_sitemaps": [
       "/sitemap-store-parts.xml"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lirapattern",
-    "display_name": "lirapattern.ru",
+    "display_name": "Lirapattern",
     "base_url": "https://lirapattern.ru",
     "catalog_url": "https://lirapattern.ru",
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "marymake",
@@ -892,17 +966,19 @@
     "specialization": "general",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "marymake"
+    "adapter": "marymake",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "laviedelalingerie_shop",
-    "display_name": "laviedelalingerie",
+    "display_name": "La vie de la lingerie",
     "base_url": "https://laviedelalingerie-shop.com",
     "catalog_url": "https://laviedelalingerie-shop.com",
     "specialization": "lingerie",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "woo_store"
+    "adapter": "woo_store",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "womanew",
@@ -915,11 +991,12 @@
     "adapter": "woo_store",
     "robots_allow": [
       "/wp-json/wc/store/v1/products(?:\\?.*)?"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "shvej_shop",
-    "display_name": "shvej-shop",
+    "display_name": "Shvej-Shop.by",
     "base_url": "https://shvej-shop.by",
     "catalog_url": "https://shvej-shop.by/shop/",
     "specialization": "lingerie",
@@ -928,28 +1005,31 @@
     "adapter": "woo_store",
     "robots_allow": [
       "/wp-json/wc/store/v1/products(?:\\?.*)?"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "alenakochkareva",
-    "display_name": "alena kochkareva",
+    "display_name": "Alena Kochkareva",
     "base_url": "https://alenakochkareva.ru",
     "catalog_url": "https://alenakochkareva.ru",
     "specialization": "lingerie",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "tilda_sitemap"
+    "adapter": "tilda_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "juliastefanello",
-    "display_name": "juliastefanello",
+    "display_name": "Julia Stefanello",
     "base_url": "https://juliastefanello.com",
     "catalog_url": "https://juliastefanello.com/patterns",
     "specialization": "lingerie",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "tilda_api",
-    "public_api_authorized": true
+    "public_api_authorized": true,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "perchikpatterns",
@@ -959,11 +1039,12 @@
     "specialization": "lingerie",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lekalolingerie",
-    "display_name": "ЛекалоЛинджери",
+    "display_name": "Lekalo Lingerie",
     "base_url": "https://lekalolingerie.com",
     "catalog_url": "https://lekalolingerie.com",
     "specialization": "lingerie",
@@ -977,7 +1058,8 @@
       "detskaya-odezhda": "Выкройки детской одежды",
       "muzhskaja-kollekcija": "Мужская коллекция"
     },
-    "sitemap_url": "https://lekalolingerie.com/index.php?route=extension/feed/google_sitemap"
+    "sitemap_url": "https://lekalolingerie.com/index.php?route=extension/feed/google_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "modety",
@@ -990,32 +1072,35 @@
     "adapter": "virtuemart",
     "robots_allow": [
       "/vikroyki-odezhdy-dlya-detey\\?start=\\d+"
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "zheltokbaby",
-    "display_name": "Желток",
+    "display_name": "Zheltok Baby",
     "base_url": "https://zheltokbaby.com",
     "catalog_url": "https://zheltokbaby.com/catalog",
     "specialization": "kids",
     "enabled": true,
     "verified_on": "2026-10-28",
     "adapter": "tilda_api",
-    "public_api_authorized": true
+    "public_api_authorized": true,
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lekalo_kids",
-    "display_name": "lekalo-kids",
+    "display_name": "Lekalo Kids",
     "base_url": "https://lekalo-kids.ru",
     "catalog_url": "https://lekalo-kids.ru/shop",
     "specialization": "kids",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "aspatterns",
-    "display_name": "aspatterns",
+    "display_name": "AsPatterns",
     "base_url": "https://aspatterns.ru",
     "catalog_url": "https://aspatterns.ru/m/",
     "specialization": "kids",
@@ -1024,11 +1109,12 @@
     "adapter": "taplink",
     "robots_allow": [
       "/api/market/products/list\\.json\\?collection_id=&next=\\d+&filters%5Bquery%5D="
-    ]
+    ],
+    "listed_on": "2026-12-14"
   },
   {
     "source": "lekalo",
-    "display_name": "Лекало онлайн",
+    "display_name": "Lekalo.Online",
     "base_url": "https://lekalo.online",
     "catalog_url": "https://lekalo.online/detskaya-odezhda/",
     "specialization": "kids",
@@ -1042,7 +1128,8 @@
       "detskaya-odezhda": "Выкройки детской одежды",
       "muzhskaja-kollekcija": "Мужская коллекция"
     },
-    "sitemap_url": "https://lekalo.online/index.php?route=extension/feed/google_sitemap"
+    "sitemap_url": "https://lekalo.online/index.php?route=extension/feed/google_sitemap",
+    "listed_on": "2026-12-14"
   },
   {
     "source": "kids_patterns",
@@ -1052,6 +1139,238 @@
     "specialization": "kids",
     "enabled": true,
     "verified_on": "2026-10-28",
-    "adapter": "vigbo"
+    "adapter": "vigbo",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "annabaturina",
+    "display_name": "Annabaturina",
+    "base_url": "https://annabaturina.taplink.ws",
+    "catalog_url": "https://annabaturina.taplink.ws",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "ap_atelier",
+    "display_name": "AP ATELIER",
+    "base_url": "https://ap-atelierlab.com",
+    "catalog_url": "https://ap-atelierlab.com",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "atelier_pattern",
+    "display_name": "Atelier Pattern",
+    "base_url": "https://atelierpattern.com",
+    "catalog_url": "https://atelierpattern.com",
+    "specialization": "lingerie",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "cookpattern",
+    "display_name": "Cookpattern",
+    "base_url": "https://cookpattern.ru",
+    "catalog_url": "https://cookpattern.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "enfile",
+    "display_name": "Enfile",
+    "base_url": "https://enfile.ru",
+    "catalog_url": "https://enfile.ru",
+    "specialization": "bags",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "gdlekal",
+    "display_name": "GD Lekal",
+    "base_url": "https://gdlekal.ru",
+    "catalog_url": "https://gdlekal.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "kisel_patterns",
+    "display_name": "Kisel Patterns",
+    "base_url": "https://kiselpatterns.com",
+    "catalog_url": "https://kiselpatterns.com",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "krasnova_patterns",
+    "display_name": "Krasnova Patterns",
+    "base_url": "http://krasnovapatterns.ru",
+    "catalog_url": "http://krasnovapatterns.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "lekala_shop",
+    "display_name": "LEKALA-SHOP",
+    "base_url": "https://lekala-shop.ru",
+    "catalog_url": "https://lekala-shop.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "lni_patterns",
+    "display_name": "LNI Patterns",
+    "base_url": "https://lni-patterns.ru",
+    "catalog_url": "https://lni-patterns.ru",
+    "specialization": "bags",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "milkyclouds",
+    "display_name": "Milkyclouds",
+    "base_url": "https://milkycloud.ru",
+    "catalog_url": "https://milkycloud.ru",
+    "specialization": "kids",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "nastasya_patterns",
+    "display_name": "Nastasya Patterns",
+    "base_url": "https://nastasyapatterns.ru",
+    "catalog_url": "https://nastasyapatterns.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "natalyfox",
+    "display_name": "Natalyfox",
+    "base_url": "https://taplink.cc/_natalyfox_",
+    "catalog_url": "https://taplink.cc/_natalyfox_",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "only_kids",
+    "display_name": "ONLY KIDS",
+    "base_url": "https://onlykidspatterns.ru",
+    "catalog_url": "https://onlykidspatterns.ru",
+    "specialization": "kids",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "patterns_kurepins",
+    "display_name": "PATTERNS-KUREPINS",
+    "base_url": "https://patterns-kurepins.com",
+    "catalog_url": "https://patterns-kurepins.com",
+    "specialization": "kids",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "soroka_pattern",
+    "display_name": "Soroka Pattern",
+    "base_url": "http://sorokapattern.ru",
+    "catalog_url": "http://sorokapattern.ru",
+    "specialization": "lingerie",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "sudareva",
+    "display_name": "SÚDAREVA",
+    "base_url": "http://sudareva-sew.ru",
+    "catalog_url": "http://sudareva-sew.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "venzhik_nina",
+    "display_name": "Венжик Нина",
+    "base_url": "https://venzhikdress.taplink.ws",
+    "catalog_url": "https://venzhikdress.taplink.ws",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "verina_nafisa",
+    "display_name": "Нафиса Верина",
+    "base_url": "https://verina-nafisa.ru",
+    "catalog_url": "https://verina-nafisa.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "olesia_perepelkina",
+    "display_name": "Олеся Перепелкина",
+    "base_url": "https://olesiaperepelkina.ru",
+    "catalog_url": "https://olesiaperepelkina.ru",
+    "specialization": "general",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
+  },
+  {
+    "source": "shvejnikoff_kids",
+    "display_name": "ШВЕЙНИКОФФ.КИДС",
+    "base_url": "https://shvejnikoff.shop",
+    "catalog_url": "https://shvejnikoff.shop",
+    "specialization": "kids",
+    "enabled": true,
+    "adapter": null,
+    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "listed_on": "2026-12-14"
   }
 ]

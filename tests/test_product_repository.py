@@ -140,7 +140,7 @@ class ProductRepositoryTests(unittest.TestCase):
 
         self.assertEqual(
             [(brand.source, brand.name, brand.products) for brand in brands],
-            [("grasser", "Grasser", 1), ("vikisews", "VikiSews", 1)],
+            [("grasser", "Grasser", 1), ("vikisews", "Vikisews", 1)],
         )
 
     def test_filters_beginner_and_knit_products(self) -> None:

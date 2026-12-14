@@ -159,10 +159,12 @@ class ProductRepository:
             ).fetchall()
         return [self._to_product(row) for row in rows]
 
-    def get_product(self, product_id: int) -> Product | None:
+    def get_product(self, product_id: int, *, public: bool = False) -> Product | None:
         with self.database.connect() as connection:
             row = connection.execute(
-                "SELECT products.*, (SELECT display_name FROM sources WHERE sources.name=products.source) AS source_display_name FROM products WHERE id = ?", (product_id,)
+                "SELECT products.*, (SELECT display_name FROM sources WHERE sources.name=products.source) AS source_display_name FROM products WHERE id = ?"
+                + (" AND is_available=1 AND source IN (SELECT name FROM sources WHERE enabled=1)" if public else ""),
+                (product_id,)
             ).fetchone()
         return self._to_product(row) if row else None
 
@@ -484,7 +486,7 @@ class ProductRepository:
 
     @staticmethod
     def _where(filters: ProductFilter | None) -> tuple[str, tuple[object, ...]]:
-        clauses = ["is_available = 1"]
+        clauses = ["is_available = 1", "source IN (SELECT name FROM sources WHERE enabled=1)"]
         parameters: list[object] = []
         if filters is not None:
             if filters.source:
