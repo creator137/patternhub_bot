@@ -16,7 +16,8 @@ from app.services.images import ImageCache, ImageUnavailable, image_key
 
 def needs_resolution(state):
     error = (state or {}).get('last_error') or ''
-    return any(marker in error for marker in ('404', '403', 'UnidentifiedImageError', 'Not an image'))
+    return any(marker in error for marker in (
+        '404', '403', 'UnidentifiedImageError', 'Not an image', 'Image dimensions too large'))
 
 
 async def prepare(*, mode='covers', source=None, product_id=None, limit=10000):

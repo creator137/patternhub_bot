@@ -75,14 +75,22 @@ class MediaRepository:
                 (attempts, now + pause, error[:100], key, owner, owner))
 
     def due(self, limit=250):
+        if limit <= 0:
+            return []
         now = time.time()
+        eligible = """a.next_attempt<=? AND a.lease_until<? AND (a.referer IS NULL OR EXISTS (
+            SELECT 1 FROM products p JOIN sources s ON s.name=p.source
+            WHERE p.product_url=a.referer AND p.is_available=1 AND s.enabled=1))"""
         with self.database.connect() as db:
-            rows = db.execute("""SELECT a.* FROM media_assets a WHERE a.state IN ('pending','retry')
-                AND a.next_attempt<=? AND a.lease_until<? AND (a.referer IS NULL OR EXISTS (
-                    SELECT 1 FROM products p JOIN sources s ON s.name=p.source
-                    WHERE p.product_url=a.referer AND p.is_available=1 AND s.enabled=1))
-                ORDER BY a.priority DESC,a.attempts,a.key LIMIT ?""", (now, now, limit)).fetchall()
-        return [dict(row) for row in rows]
+            # Reserve a quarter of each batch so the new-image backlog cannot starve retries.
+            retries = db.execute(f"""SELECT a.* FROM media_assets a WHERE a.state='retry'
+                AND {eligible} ORDER BY a.priority DESC,a.attempts,a.key LIMIT ?""",
+                (now, now, max(1, limit // 4))).fetchall()
+            rows = db.execute(f"""SELECT a.* FROM media_assets a WHERE a.state IN ('pending','retry')
+                AND {eligible} ORDER BY a.priority DESC,a.attempts,a.key LIMIT ?""",
+                (now, now, limit)).fetchall()
+        selected = {row['key'] for row in retries}
+        return [dict(row) for row in (retries + [row for row in rows if row['key'] not in selected])[:limit]]
 
     def get(self, key: str):
         with self.database.connect() as db:

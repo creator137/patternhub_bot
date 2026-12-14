@@ -87,7 +87,7 @@ class ProductOverride(BaseModel):
     category: str | None = None
 
 
-def create_app(database: Database | None = None, web_settings: WebSettings | None = None):
+def create_app(database: Database | None = None, web_settings: WebSettings | None = None, payment_settings=None):
     config = load_settings(require_token=False)
     database = database or Database(config.database_path)
     database.initialize()
@@ -114,6 +114,9 @@ def create_app(database: Database | None = None, web_settings: WebSettings | Non
     app.state.images = images
     install_subscriptions(app, database)
     app.include_router(merchant_router)
+    from app.payments.routes import payment_router
+    payments, app.state.payments = payment_router(database, payment_settings)
+    app.include_router(payments)
 
     @app.middleware("http")
     async def security_headers(request, call_next):

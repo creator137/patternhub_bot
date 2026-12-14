@@ -27,6 +27,7 @@ MEDIA_HOSTS = frozenset({
     "cdn-sh1.vigbo.com", "thb.tildacdn.com",
     "cdn-st2.vigbo.com", "taplink.st", "static.tildacdn.pro", "static.tildacdn.one",
     "ls-pattern-public.storage.yandexcloud.net", "i0.wp.com", "skrl.hb.bizmrg.com",
+    "cdn.skroila.ru", "cms-storage.vigbo.tech",
 }) | frozenset(
     host
     for supplier in supplier_definitions() if supplier['enabled'] and supplier.get('adapter')
@@ -159,7 +160,7 @@ class ImageCache:
     async def _download(self, url: str, *, referer=None) -> bytes:
         for _ in range(4):
             await self.validate_url(url)
-            headers = {'Referer': referer} if referer else {}
+            headers = {'Referer': str(httpx.URL(referer).copy_with(fragment=None))} if referer else {}
             self.requests_made += 1
             async with self.client.stream("GET", url, headers=headers, follow_redirects=False) as response:
                 if response.is_redirect:
@@ -187,9 +188,10 @@ class ImageCache:
 
     def _encode(self, data: bytes, url: str):
         with Image.open(BytesIO(data)) as original:
+            # JPEG draft downsamples in the decoder, before allocating the full raster.
+            original.draft('RGB', (1280,1280))
             if original.width * original.height > MAX_PIXELS:
                 raise ImageUnavailable("Image dimensions too large")
-            original.draft('RGB', (1280,1280))
             original.thumbnail((1280,1280), Image.Resampling.LANCZOS, reducing_gap=3)
             oriented = ImageOps.exif_transpose(original)
             if 'A' in oriented.getbands() or 'transparency' in oriented.info:

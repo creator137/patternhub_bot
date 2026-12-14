@@ -3,6 +3,11 @@ set -euo pipefail
 
 app_dir=/opt/allsewpattern
 transfer_dir=/root/allsewpattern-transfer
+app_domain="${1:-allsewpattern.195.133.195.236.sslip.io}"
+if [[ ! "$app_domain" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ ]]; then
+    echo "Invalid application domain" >&2
+    exit 1
+fi
 if ! id allsewpattern >/dev/null 2>&1; then
     useradd --system --home-dir "$app_dir" --shell /usr/sbin/nologin allsewpattern
 fi
@@ -21,13 +26,21 @@ install -m 644 "$app_dir/deploy/allsewpattern-refresh.service" /etc/systemd/syst
 install -m 644 "$app_dir/deploy/allsewpattern-refresh.timer" /etc/systemd/system/
 install -m 644 "$app_dir/deploy/allsewpattern-media.service" "$app_dir/deploy/allsewpattern-media.timer" /etc/systemd/system/
 install -m 644 "$app_dir/deploy/allsewpattern-galleries.service" "$app_dir/deploy/allsewpattern-galleries.timer" /etc/systemd/system/
-install -m 644 "$app_dir/deploy/nginx.conf" /etc/nginx/sites-available/allsewpattern
+sed "s/__APP_DOMAIN__/$app_domain/g" "$app_dir/deploy/nginx.conf" > /etc/nginx/sites-available/allsewpattern
+chmod 644 /etc/nginx/sites-available/allsewpattern
 install -m 644 "$app_dir/deploy/http-performance.conf" /etc/nginx/conf.d/allsewpattern-performance.conf
 ln -sfn /etc/nginx/sites-available/allsewpattern /etc/nginx/sites-enabled/allsewpattern
 systemctl daemon-reload
 systemctl enable --now allsewpattern-web
+for attempt in $(seq 1 30); do
+    if curl --silent --fail http://127.0.0.1:8017/api/subscription/plan >/dev/null; then
+        break
+    fi
+    sleep 1
+done
+curl --silent --fail http://127.0.0.1:8017/api/subscription/plan >/dev/null
 nginx -t
 systemctl reload nginx
-certbot --nginx -d allsewpattern.83.142.30.7.sslip.io --non-interactive --agree-tos --register-unsafely-without-email --redirect
+certbot --nginx -d "$app_domain" --non-interactive --agree-tos --register-unsafely-without-email --redirect
 systemctl enable --now allsewpattern-bot allsewpattern-refresh.timer allsewpattern-media.timer allsewpattern-galleries.timer
 systemctl --no-pager is-active allsewpattern-bot allsewpattern-web nginx

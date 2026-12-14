@@ -24,6 +24,32 @@ class Database:
                     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 );
 
+                CREATE TABLE IF NOT EXISTS payment_orders (
+                    id TEXT PRIMARY KEY,
+                    user_id INTEGER NOT NULL,
+                    request_key TEXT NOT NULL,
+                    shop_id TEXT NOT NULL,
+                    payment_id TEXT UNIQUE,
+                    status TEXT NOT NULL DEFAULT 'creating',
+                    amount TEXT NOT NULL,
+                    currency TEXT NOT NULL,
+                    description TEXT NOT NULL,
+                    test_mode INTEGER NOT NULL,
+                    payload TEXT NOT NULL,
+                    confirmation_url TEXT,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    paid_at TEXT,
+                    UNIQUE(user_id,request_key)
+                );
+                CREATE INDEX IF NOT EXISTS idx_payment_orders_user ON payment_orders(user_id,status);
+                CREATE TABLE IF NOT EXISTS payment_requests (
+                    user_id INTEGER NOT NULL,
+                    request_key TEXT NOT NULL,
+                    order_id TEXT NOT NULL REFERENCES payment_orders(id),
+                    PRIMARY KEY(user_id,request_key)
+                );
+
                 CREATE TABLE IF NOT EXISTS sources (
                     name TEXT PRIMARY KEY,
                     display_name TEXT NOT NULL,

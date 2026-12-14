@@ -56,6 +56,62 @@ class ImageCacheTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.calls, 1)
         self.assertEqual(self.queue.get(image_key(self.url))['state'], 'ready')
 
+    async def test_unicode_referer_is_encoded_and_fragment_removed(self):
+        seen = []
+        def response(request):
+            seen.append(request.headers['referer'])
+            return httpx.Response(200, content=png(), headers={'content-type': 'image/png'})
+        self.response = response
+        await self.cache.get(self.url, referer='https://wanttosew.ru/выкройка-№368/#описание')
+        self.assertEqual(seen, [str(httpx.URL('https://wanttosew.ru/выкройка-№368/'))])
+        seen[0].encode('ascii')
+
+    async def test_supplier_cdns_are_allowed_but_private_addresses_stay_blocked(self):
+        self.validation.stop()
+        for host in ('cdn.skroila.ru', 'cms-storage.vigbo.tech'):
+            with patch('app.services.images.socket.getaddrinfo', return_value=[(2,1,6,'',('8.8.8.8',443))]):
+                await self.cache.validate_url(f'https://{host}/image.webp')
+            with patch('app.services.images.socket.getaddrinfo', return_value=[(2,1,6,'',('10.0.0.1',443))]):
+                with self.assertRaises(ImageUnavailable):
+                    await self.cache.validate_url(f'https://{host}/image.webp')
+        with self.assertRaises(ImageUnavailable):
+            await self.cache.validate_url('https://cdn.skroila.ru.evil.example/image.webp')
+
+    async def test_retry_slots_prevent_starvation_and_respect_backoff(self):
+        for i in range(8):
+            self.queue.register(f'pending{i}', f'https://grasser.ru/{i}.jpg')
+        self.queue.register('retry', self.url)
+        self.queue.failed('retry', 'ConnectTimeout')
+        self.assertNotIn('retry', {row['key'] for row in self.queue.due(4)})
+        with self.db.connect() as db:
+            db.execute('UPDATE media_assets SET next_attempt=0 WHERE key=?', ('retry',))
+        rows = self.queue.due(4)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0]['key'], 'retry')
+        self.assertEqual(len({row['key'] for row in rows}), 4)
+        self.assertEqual(self.queue.due(0), [])
+
+    async def test_oversized_images_request_gallery_resolution(self):
+        from app.media import needs_resolution
+        self.assertTrue(needs_resolution({'last_error': 'ImageUnavailable: Image dimensions too large'}))
+        self.assertFalse(needs_resolution({'last_error': 'ConnectTimeout'}))
+
+    async def test_large_jpeg_uses_decoder_downsampling_but_png_limit_remains(self):
+        for format in ('JPEG', 'PNG'):
+            buffer = BytesIO()
+            Image.new('RGB', (3200, 3200), 'green').save(buffer, format=format)
+            body = buffer.getvalue()
+            self.response = lambda request: httpx.Response(200, content=body,
+                headers={'content-type': 'image/' + format.lower()})
+            with patch('app.services.images.MAX_PIXELS', 3_000_000):
+                if format == 'JPEG':
+                    path = await self.cache.get(self.url + '/large.jpg')
+                    with Image.open(path) as image:
+                        self.assertLessEqual(max(image.size), 384)
+                else:
+                    with self.assertRaises(ImageUnavailable):
+                        await self.cache.get(self.url + '/large.png')
+
     async def test_stale_ready_assets_requeue_but_evicted_assets_stay_evicted(self):
         await self.cache.get(self.url)
         key = image_key(self.url)
@@ -180,6 +236,14 @@ class ImageCacheTests(unittest.IsolatedAsyncioTestCase):
 
 
 class GalleryTests(unittest.TestCase):
+    def test_wordpress_article_cover_requires_own_canonical_and_article_identity(self):
+        from app.providers.wordpress_posts import WordPressPostsProvider
+        provider = WordPressPostsProvider({'source': 'test', 'base_url': 'https://example.com'})
+        html = '<h1>Pattern</h1><link rel="canonical" href="https://example.com/выкройка/"><meta property="og:type" content="article"><meta property="og:image" content="/photo.jpg">'
+        self.assertEqual(provider.parse_gallery(html, 'https://example.com/%d0%b2%d1%8b%d0%ba%d1%80%d0%be%d0%b9%d0%ba%d0%b0/'), ('https://example.com/photo.jpg',))
+        self.assertEqual(provider.parse_gallery(html, 'https://example.com/another/'), ())
+        self.assertEqual(provider.parse_gallery(html.replace('content="article"', 'content="website"'), 'https://example.com/выкройка/'), ())
+
     def test_parsers_extract_product_gallery_not_reviews(self):
         cases = [
             ('vikisews', '<script type="application/ld+json">{"@type":"Product","image":["/a.jpg","/b.jpg"]}</script>'),

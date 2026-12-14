@@ -5,7 +5,7 @@ import gzip
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlencode
+from urllib.parse import unquote, urlencode, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -13,9 +13,27 @@ from app.models.catalog_policy import publication_datetime
 from app.providers.public_http import CatalogFetchError
 from app.providers.public_stores import PublicStoreProvider
 from app.providers.store_common import plain, product_from_values, money
+from app.providers.gallery import clean_images
 
 
 class WordPressPostsProvider(PublicStoreProvider):
+    def parse_gallery(self, html, product_url):
+        gallery = super().parse_gallery(html, product_url)
+        if gallery:
+            return gallery
+        soup = BeautifulSoup(html, 'html.parser')
+        canonical = soup.select_one('link[rel="canonical"][href]')
+        kind = soup.select_one('meta[property="og:type"][content]')
+        image = soup.select_one('meta[property="og:image"][content]')
+        if not (canonical and kind and kind['content'] == 'article' and image and soup.select_one('h1')):
+            return ()
+        expected, actual = urlsplit(product_url), urlsplit(urljoin(product_url, canonical['href']))
+        if (expected.hostname != actual.hostname
+                or unquote(expected.path).rstrip('/') != unquote(actual.path).rstrip('/')):
+            return ()
+        # Article covers are valid here, but site-wide OpenGraph logos are not.
+        return clean_images([image['content']], product_url)
+
     async def crawl(self, http):
         products, seen, total = [], set(), None
         self._featured = {}
