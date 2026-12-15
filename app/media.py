@@ -100,6 +100,10 @@ async def prepare(*, mode='covers', source=None, product_id=None, limit=10000):
                     entries.append((image_key(url), url, 150 if counts[key] <= 24 else 100, product.product_url))
             await asyncio.to_thread(media_repo.register_many, entries)
         if mode in {'covers', 'queue', 'all'}:
+            if mode == 'queue':
+                registered = await asyncio.to_thread(media_repo.register_missing_covers, limit)
+                if registered:
+                    logging.info('Registered %d missing covers from the saved catalog', registered)
             await asyncio.to_thread(media_repo.queue_stale)
             async def download(entry):
                 async with gate:

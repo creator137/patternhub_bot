@@ -31,6 +31,25 @@ class MediaRepository:
                 entries.append((sha256(url.encode()).hexdigest(), url, 100, product.product_url))
         self.register_many(entries)
 
+    def register_missing_covers(self, limit: int) -> int:
+        """Seed the queue for saved products that predate it or missed an import."""
+        with self.database.connect() as db:
+            rows = db.execute("""WITH covers AS (
+                SELECT p.id, p.product_url,
+                       COALESCE(NULLIF(json_extract(p.image_urls,'$[0]'),''),
+                                NULLIF(p.image_url,'')) AS url
+                FROM products p JOIN sources s ON s.name=p.source
+                LEFT JOIN product_overrides o ON o.product_id=p.id
+                WHERE p.is_available=1 AND s.enabled=1 AND COALESCE(o.hidden,0)=0
+            )
+            SELECT url, MIN(product_url) AS referer FROM covers c
+            WHERE url IS NOT NULL AND NOT EXISTS (
+                SELECT 1 FROM media_assets a WHERE a.url=c.url)
+            GROUP BY url ORDER BY MIN(id) LIMIT ?""", (limit,)).fetchall()
+        self.register_many((sha256(row['url'].encode()).hexdigest(), row['url'],
+                            150, row['referer']) for row in rows)
+        return len(rows)
+
     def claim(self, key: str, *, force=False) -> str | None:
         now = time.time()
         owner = uuid4().hex

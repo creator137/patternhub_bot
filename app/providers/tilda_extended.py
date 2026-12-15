@@ -149,7 +149,10 @@ class ExtendedTildaProvider(TildaSitemapProvider):
         soup = BeautifulSoup(text, 'html.parser')
         data = embedded_tilda_product(text)
         title = plain(data.get('title')) if data else plain(soup.title.get_text() if soup.title else '')
-        if _non_pattern(title, url):
+        excluded = set(self.config.get('excluded_product_ids', ()))
+        slug = urlsplit(url).path.rsplit('/', 1)[-1]
+        store_id = re.match(r'^\d+-(\d+)(?:-|$)', slug)
+        if _non_pattern(title, url) or (store_id and store_id[1] in excluded):
             return None
         canonical = _canonical_url(soup, url, self.base_url)
         if data is not None:

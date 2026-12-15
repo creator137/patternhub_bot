@@ -81,7 +81,9 @@ class PatternEasyProvider(PublicStoreProvider):
 class IndependentListingProvider(PublicStoreProvider):
     """Audited server-rendered product cards and their actual next-page links."""
     SELECTORS = {'burda':'.item--pattern[data-id]', 'wanttosew':'.catalog__item',
-        'sewfreedom':'.card-model', 'sewlevel':'.uss_eshop_item'}
+        'sewfreedom':'.card-model', 'sewlevel':'.uss_eshop_item',
+        'krasnova':'a.product-card-link[href^="/product/"]',
+        'perepelkina':'article[class*="ProductCard_card__"]'}
 
     async def crawl(self, http):
         kind = self.config['template']
@@ -103,6 +105,10 @@ class IndependentListingProvider(PublicStoreProvider):
                 cards = soup.select(self.SELECTORS[kind])
                 if not cards:
                     raise CatalogFetchError('Public listing has no recognized products')
+                if kind == 'perepelkina':
+                    total = re.search(r'Найдено:\s*(\d+)', soup.get_text(' ', strip=True))
+                    if not total or int(total[1]) != len(cards):
+                        raise CatalogFetchError('Catalog does not show all announced products')
                 fingerprint = tuple(str(c.get('data-id') or c.get_text(' ',strip=True)) for c in cards)
                 if fingerprint in fingerprints:
                     raise CatalogFetchError('Public listing pagination repeated')
@@ -148,6 +154,12 @@ class IndependentListingProvider(PublicStoreProvider):
             key = identity.get('data-data-id') if identity else None
             price = None
             images = [n.get('src') for n in card.select('.catalog__item-photo img')]
+        elif kind in {'krasnova', 'perepelkina'}:
+            link = card if kind == 'krasnova' else card.select_one('h3 a[href^="/product/"]')
+            name = text(card.select_one('h3'))
+            price_text = text(card.select_one('.price, [class*="ProductCard_price__"]'))
+            price = money('0') if price_text and price_text.casefold() == 'бесплатно' else money(price_text)
+            images = [node.get('src') for node in card.select('img[src]')][:1]
         elif kind == 'sewfreedom':
             link = card.select_one('.card-model__title[href]')
             name = text(link)
@@ -168,6 +180,8 @@ class IndependentListingProvider(PublicStoreProvider):
         if link is None or not name:
             raise ValueError('Public listing own product title/link missing')
         target = urljoin(url, link['href'])
+        if kind in {'krasnova', 'perepelkina'} and urlsplit(target).hostname != urlsplit(self.base_url).hostname:
+            raise ValueError('Foreign listing product URL')
         if re.search(r'/store/(?:material|tkan|furnitur)|/pechatnye-vykroyki/', urlsplit(target).path, re.I):
             return None
         # Only explicit section names/URL labels determine audience.

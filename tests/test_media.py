@@ -112,6 +112,21 @@ class ImageCacheTests(unittest.IsolatedAsyncioTestCase):
                     with self.assertRaises(ImageUnavailable):
                         await self.cache.get(self.url + '/large.png')
 
+    async def test_restored_catalog_covers_are_registered_without_resetting_retries(self):
+        products = ProductRepository(self.db)
+        products.upsert_many([
+            ParsedProduct(source='grasser', name='Visible', product_url='https://grasser.ru/visible',
+                          image_url=self.url),
+            ParsedProduct(source='grasser', name='Unavailable', product_url='https://grasser.ru/unavailable',
+                          image_url='https://grasser.ru/unavailable.png', is_available=False),
+        ])
+        self.assertEqual(self.queue.register_missing_covers(10), 1)
+        key = image_key(self.url)
+        self.queue.failed(key, 'HTTP 404')
+        self.assertEqual(self.queue.register_missing_covers(10), 0)
+        self.assertEqual(self.queue.get(key)['state'], 'retry')
+        self.assertEqual(self.queue.get(key)['attempts'], 1)
+
     async def test_stale_ready_assets_requeue_but_evicted_assets_stay_evicted(self):
         await self.cache.get(self.url)
         key = image_key(self.url)

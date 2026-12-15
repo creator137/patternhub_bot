@@ -152,6 +152,7 @@ class Database:
                 attempts INTEGER NOT NULL DEFAULT 0, next_attempt REAL NOT NULL DEFAULT 0,
                 lease_until REAL NOT NULL DEFAULT 0, lease_owner TEXT, last_success REAL NOT NULL DEFAULT 0,
                 last_access REAL NOT NULL DEFAULT 0, last_error TEXT);
+                CREATE INDEX IF NOT EXISTS idx_media_url ON media_assets(url);
                 CREATE INDEX IF NOT EXISTS idx_media_due ON media_assets(state,next_attempt,priority);
                 CREATE TABLE IF NOT EXISTS product_media_cache (
                     product_id INTEGER PRIMARY KEY REFERENCES products(id) ON DELETE CASCADE,

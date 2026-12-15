@@ -1171,9 +1171,19 @@
     "catalog_url": "https://atelierpattern.com",
     "specialization": "lingerie",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "tilda_extended",
+    "listed_on": "2026-12-14",
+    "excluded_product_ids": [
+      "115270228551",
+      "209327322812",
+      "801649732722",
+      "693011832512",
+      "652467756682",
+      "447800146452",
+      "637392320492",
+      "438063302582",
+      "396459832223"
+    ]
   },
   {
     "source": "cookpattern",
@@ -1222,13 +1232,13 @@
   {
     "source": "krasnova_patterns",
     "display_name": "Krasnova Patterns",
-    "base_url": "http://krasnovapatterns.ru",
-    "catalog_url": "http://krasnovapatterns.ru",
+    "base_url": "https://krasnovapatterns.ru",
+    "catalog_url": "https://krasnovapatterns.ru/catalog",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "independent_html",
+    "listed_on": "2026-12-14",
+    "template": "krasnova"
   },
   {
     "source": "lekala_shop",
@@ -1245,11 +1255,10 @@
     "source": "lni_patterns",
     "display_name": "LNI Patterns",
     "base_url": "https://lni-patterns.ru",
-    "catalog_url": "https://lni-patterns.ru",
+    "catalog_url": "https://lni-patterns.ru/shop/",
     "specialization": "bags",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "woo_store",
     "listed_on": "2026-12-14"
   },
   {
@@ -1355,12 +1364,12 @@
     "source": "olesia_perepelkina",
     "display_name": "Олеся Перепелкина",
     "base_url": "https://olesiaperepelkina.ru",
-    "catalog_url": "https://olesiaperepelkina.ru",
+    "catalog_url": "https://olesiaperepelkina.ru/catalog",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "independent_html",
+    "listed_on": "2026-12-14",
+    "template": "perepelkina"
   },
   {
     "source": "shvejnikoff_kids",
