@@ -120,7 +120,7 @@ class SupplierTests(unittest.TestCase):
             self.assertEqual((rows[source]['base_url'],rows[source]['specialization']),(url,kind))
         self.assertEqual(rows['enfile']['products'],0)
         from app.providers.registry import available_providers
-        self.assertNotIn('enfile',available_providers())
+        self.assertIn('enfile',available_providers())
         self.assertNotIn('neovima',available_providers())
         self.assertNotIn('vikroim',available_providers())
 

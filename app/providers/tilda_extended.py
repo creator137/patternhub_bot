@@ -172,6 +172,21 @@ class ExtendedTildaProvider(TildaSitemapProvider):
                     price=money(current.get_text()) if current else None,
                     old_price=money(old.get_text()) if old else None, currency=currency,
                     images=images, description=root.select_one('[field="descr"]'))
+            elif self.config.get('legacy_product_tiles') and soup.select_one('.t764 .js-product-name'):
+                title_node = soup.select_one('.t764 .js-product-name')
+                title_meta = soup.select_one('meta[property="og:title"]')
+                og_title = plain(title_meta.get('content')) if title_meta else ''
+                if not og_title or not soup.select_one('meta[property="og:image"][content]'):
+                    raise ValueError('Tilda legacy pattern title missing')
+                price_text = plain(title_node)
+                amount = re.search(r'(?<![\d-])(\d+)\s*(?:₽|р(?:уб)?\.?(?!\w))', price_text)
+                zero = bool(re.search(r'\bбесплатно\b', price_text, re.I))
+                cover = soup.select_one('meta[property="og:image"]')
+                product = product_from_values(
+                    self.config, name=og_title, url=canonical, key=canonical,
+                    price=money('0' if zero else amount[1] if amount else None),
+                    currency='RUB', images=[cover.get('content')] if cover else [],
+                )
             else:
                 product = tilda_product(self.config, text, canonical)
         if product is None:

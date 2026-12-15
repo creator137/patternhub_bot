@@ -1157,11 +1157,10 @@
     "source": "ap_atelier",
     "display_name": "AP ATELIER",
     "base_url": "https://ap-atelierlab.com",
-    "catalog_url": "https://ap-atelierlab.com",
+    "catalog_url": "https://ap-atelierlab.com/",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "ap_atelier",
     "listed_on": "2026-12-14"
   },
   {
@@ -1189,44 +1188,43 @@
     "source": "cookpattern",
     "display_name": "Cookpattern",
     "base_url": "https://cookpattern.ru",
-    "catalog_url": "https://cookpattern.ru",
+    "catalog_url": "https://cookpattern.ru/shop",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "cookpattern",
     "listed_on": "2026-12-14"
   },
   {
     "source": "enfile",
     "display_name": "Enfile",
     "base_url": "https://enfile.ru",
-    "catalog_url": "https://enfile.ru",
+    "catalog_url": "https://enfile.ru/product-category/vikroiki/",
     "specialization": "bags",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "wordpress_sitemap",
+    "listed_on": "2026-12-14",
+    "sitemap_url": "https://enfile.ru/product-sitemap.xml"
   },
   {
     "source": "gdlekal",
     "display_name": "GD Lekal",
     "base_url": "https://gdlekal.ru",
-    "catalog_url": "https://gdlekal.ru",
+    "catalog_url": "https://gdlekal.ru/catalog/",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "gdlekal",
+    "listed_on": "2026-12-14",
+    "sitemap_url": "https://gdlekal.ru/sitemap.xml",
+    "product_path": "^/catalog/[^/]+/[^/]+/?$"
   },
   {
     "source": "kisel_patterns",
     "display_name": "Kisel Patterns",
     "base_url": "https://kiselpatterns.com",
-    "catalog_url": "https://kiselpatterns.com",
+    "catalog_url": "https://kiselpatterns.com/shop/all",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "vigbo",
     "listed_on": "2026-12-14"
   },
   {
@@ -1244,11 +1242,10 @@
     "source": "lekala_shop",
     "display_name": "LEKALA-SHOP",
     "base_url": "https://lekala-shop.ru",
-    "catalog_url": "https://lekala-shop.ru",
+    "catalog_url": "https://lekala-shop.ru/",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "woo_html",
     "listed_on": "2026-12-14"
   },
   {
@@ -1265,44 +1262,42 @@
     "source": "milkyclouds",
     "display_name": "Milkyclouds",
     "base_url": "https://milkycloud.ru",
-    "catalog_url": "https://milkycloud.ru",
+    "catalog_url": "https://milkycloud.ru/shop/",
     "specialization": "kids",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "independent_html",
+    "listed_on": "2026-12-14",
+    "template": "milkycloud"
   },
   {
     "source": "nastasya_patterns",
     "display_name": "Nastasya Patterns",
     "base_url": "https://nastasyapatterns.ru",
-    "catalog_url": "https://nastasyapatterns.ru",
+    "catalog_url": "https://nastasyapatterns.ru/shop/all",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "vigbo",
     "listed_on": "2026-12-14"
   },
   {
     "source": "natalyfox",
     "display_name": "Natalyfox",
     "base_url": "https://taplink.cc/_natalyfox_",
-    "catalog_url": "https://taplink.cc/_natalyfox_",
+    "catalog_url": "https://taplink.cc/_natalyfox_/m/",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "taplink",
+    "listed_on": "2026-12-14",
+    "partial_catalog": true
   },
   {
     "source": "only_kids",
     "display_name": "ONLY KIDS",
     "base_url": "https://onlykidspatterns.ru",
-    "catalog_url": "https://onlykidspatterns.ru",
+    "catalog_url": "https://onlykidspatterns.ru/shop",
     "specialization": "kids",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "vigbo",
     "listed_on": "2026-12-14"
   },
   {
@@ -1319,24 +1314,24 @@
   {
     "source": "soroka_pattern",
     "display_name": "Soroka Pattern",
-    "base_url": "http://sorokapattern.ru",
-    "catalog_url": "http://sorokapattern.ru",
+    "base_url": "https://sorokapattern.ru",
+    "catalog_url": "https://sorokapattern.ru/",
     "specialization": "lingerie",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "independent_html",
+    "listed_on": "2026-12-14",
+    "template": "soroka"
   },
   {
     "source": "sudareva",
     "display_name": "SÚDAREVA",
-    "base_url": "http://sudareva-sew.ru",
-    "catalog_url": "http://sudareva-sew.ru",
+    "base_url": "https://sudareva-sew.ru",
+    "catalog_url": "https://sudareva-sew.ru/catalog",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "independent_html",
+    "listed_on": "2026-12-14",
+    "template": "sudareva"
   },
   {
     "source": "venzhik_nina",
@@ -1353,11 +1348,10 @@
     "source": "verina_nafisa",
     "display_name": "Нафиса Верина",
     "base_url": "https://verina-nafisa.ru",
-    "catalog_url": "https://verina-nafisa.ru",
+    "catalog_url": "https://verina-nafisa.ru/shop",
     "specialization": "general",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
+    "adapter": "vigbo",
     "listed_on": "2026-12-14"
   },
   {
@@ -1375,11 +1369,12 @@
     "source": "shvejnikoff_kids",
     "display_name": "ШВЕЙНИКОФФ.КИДС",
     "base_url": "https://shvejnikoff.shop",
-    "catalog_url": "https://shvejnikoff.shop",
+    "catalog_url": "https://shvejnikoff.shop/katalog",
     "specialization": "kids",
     "enabled": true,
-    "adapter": null,
-    "note": "Из списка клиента от 14.12.2026; добавлен в справочник, импорт каталога ещё не подключён.",
-    "listed_on": "2026-12-14"
+    "adapter": "tilda_extended",
+    "listed_on": "2026-12-14",
+    "legacy_product_tiles": true,
+    "max_pages": 600
   }
 ]

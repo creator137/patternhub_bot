@@ -445,7 +445,10 @@ class ProductRepository:
                           products.source_product_id IS NOT NULL
                           AND current.source_product_id = products.source_product_id
                       )
-                      OR current.product_url = products.product_url
+                      OR (
+                          (products.source_product_id IS NULL OR current.source_product_id IS NULL)
+                          AND current.product_url = products.product_url
+                      )
                   )
                 """,
                 (source,),

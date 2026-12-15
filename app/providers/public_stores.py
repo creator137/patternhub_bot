@@ -37,7 +37,10 @@ class PublicStoreProvider(BaseProvider):
                 unique[key] = p
             if not unique:
                 raise CatalogFetchError('Empty pattern snapshot')
-            result = ProviderResult(list(unique.values()), skipped=self.last_skipped, complete=True)
+            result = ProviderResult(
+                list(unique.values()), skipped=self.last_skipped,
+                complete=not self.config.get('partial_catalog', False),
+            )
         except (CatalogFetchError, ValueError, TypeError, KeyError, ET.ParseError) as error:
             logger.warning('Public catalog rejected source=%s error=%s detail=%s', self.source, type(error).__name__, str(error)[:250])
             result = ProviderResult([], errors=1, skipped=self.last_skipped, complete=False)
@@ -147,9 +150,9 @@ class WooHTMLProvider(PublicStoreProvider):
 
     def parse_page(self, soup, url):
         products = []
-        roots = soup.select('li.product, .products .product-grid-item, .products .wd-product, .shop-item')
+        roots = soup.select('li.product:not(.product-category), .products .product-grid-item, .products .wd-product, .shop-item')
         for card in roots:
-            title = card.select_one('.woocommerce-loop-product__title, .wd-entities-title, .shop-item__title')
+            title = card.select_one('.woocommerce-loop-product__title, .wd-entities-title, .shop-item__title, h2.product-title')
             if title is None:
                 raise ValueError('Woo title missing')
             link = title if title.name == 'a' else title.select_one('a[href]') or title.find_parent('a',href=True)

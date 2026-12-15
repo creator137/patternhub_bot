@@ -26,14 +26,25 @@ def embedded_data(text):
 
 class TaplinkProvider(PublicStoreProvider):
     async def crawl(self, http):
-        home=await http.get(self.base_url+'/')
-        title=BeautifulSoup(home.content,'html.parser').title
-        self._audience='kids' if title and re.search(r'детск\w*\s+выкрой',title.get_text(),re.I) else None
+        first_page_only = self.config.get('partial_catalog', False)
         response = await http.get(self.base_url + '/m/')
+        home = response if first_page_only else await http.get(self.base_url + '/')
+        title = BeautifulSoup(home.content, 'html.parser').title
+        self._audience='kids' if title and re.search(r'детск\w*\s+выкрой',title.get_text(),re.I) else None
         data = embedded_data(response.text)
-        rows, seen = list(data['products']), set()
+        rows = list(data['products'])
+        if not first_page_only:
+            await self._load_remaining_rows(http, rows)
+        products = []
         for row in rows:
-            seen.add(str(row['product_id']))
+            key = int(row['product_id'])
+            url = self.base_url + '/o/' + format(key,'x') + '/'
+            detail = await http.get(url)
+            self.add(products, self.parse_detail(detail.text, url))
+        return products
+
+    async def _load_remaining_rows(self, http, rows):
+        seen = {str(row['product_id']) for row in rows}
         for _ in range(self.max_pages):
             if not rows:
                 raise CatalogFetchError('Taplink catalog is empty')
@@ -45,21 +56,13 @@ class TaplinkProvider(PublicStoreProvider):
                 raise CatalogFetchError('Taplink load-more response changed')
             more = payload['response']['products']
             if not more:
-                break
+                return
             keys = {str(row['product_id']) for row in more}
             if keys & seen or len(keys) != len(more) or min(int(row['column_id']) for row in more) >= cursor:
                 raise CatalogFetchError('Taplink market pagination repeated')
             seen.update(keys)
             rows.extend(more)
-        else:
-            raise CatalogFetchError('Taplink market pagination limit')
-        products = []
-        for row in rows:
-            key = int(row['product_id'])
-            url = self.base_url + '/o/' + format(key,'x') + '/'
-            detail = await http.get(url)
-            self.add(products,self.parse_detail(detail.text,url))
-        return products
+        raise CatalogFetchError('Taplink market pagination limit')
 
     def parse_detail(self, text, url):
         data = embedded_data(text)

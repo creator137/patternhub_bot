@@ -38,7 +38,10 @@ def create_provider(source: str, **kwargs: object) -> BaseProvider:
         from app.providers.marymake import MarymakeProvider
         from app.providers.burda import BurdaProvider
         from app.providers.easysew import EasySewProvider
-        adapters.update(opencart=OpenCartProvider, bitrix_catalog=BitrixCatalogProvider,
+        from app.providers.cookpattern import CookpatternProvider
+        from app.providers.ap_atelier import APAtelierProvider
+        from app.providers.gdlekal import GDLekalProvider
+        adapters.update(gdlekal=GDLekalProvider, ap_atelier=APAtelierProvider, cookpattern=CookpatternProvider, opencart=OpenCartProvider, bitrix_catalog=BitrixCatalogProvider,
             october=OctoberCatalogProvider, ansews=AnsewsCatalogProvider, shape=ShapeCatalogProvider,
             loko=LokoCatalogProvider, wordpress_sitemap=WordPressSitemapProvider,
             wordpress_posts=WordPressPostsProvider, tilda_extended=ExtendedTildaProvider,

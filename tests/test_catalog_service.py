@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
@@ -160,6 +161,17 @@ class CatalogServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(stats.unavailable, 0)
         self.assertFalse(stats.complete)
         self.assertEqual(await self.service.count_products(ProductFilter(source="studio_yusupova")), 2)
+
+    async def test_snapshot_distinguishes_products_sharing_a_storefront_url(self) -> None:
+        first = product("Первая модель", "Платья", source_product_id="first", source="soroka_pattern")
+        second = replace(first, name="Вторая модель", source_product_id="second")
+        self.repository.upsert_many([first, second])
+
+        stats = await self.service.synchronize(FakeProvider([first], source="soroka_pattern", complete=True))
+
+        self.assertEqual(stats.unavailable, 1)
+        visible = await self.service.get_products(filters=ProductFilter(source="soroka_pattern"))
+        self.assertEqual([item.source_product_id for item in visible], ["first"])
 
     async def test_reappeared_product_becomes_available_again(self) -> None:
         old = product("Старое платье", "Платья", source_product_id="old", source="studio_yusupova")

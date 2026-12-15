@@ -45,7 +45,7 @@ def fetch(cls,routes,config=None,**kwargs):
 
 class CatalogCompletionTests(unittest.TestCase):
     def test_every_enabled_supplier_has_a_real_provider(self):
-        self.assertEqual(len(available_providers()),90)
+        self.assertEqual(len(available_providers()),104)
         for source in available_providers():self.assertEqual(create_provider(source).source,source)
 
     def test_marymake_options_are_not_sale_or_duplicate(self):
@@ -74,6 +74,19 @@ class CatalogCompletionTests(unittest.TestCase):
         p=TaplinkProvider(CFG).parse_detail('<title>Детские выкройки</title>window.data = '+json.dumps({'data':{'product':row}}),'https://example.com/o/ff/')
         self.assertEqual(p.source_product_id,'255');self.assertEqual(p.audience,'kids');self.assertTrue(p.is_sale)
         self.assertEqual(p.image_urls,('https://taplink.st/p/a.jpg','https://taplink.st/p/b.jpg'))
+
+    def test_taplink_public_market_without_pagination_is_incomplete(self):
+        row = dict(product_id=255, title='Кепка', price='250', is_active=1, is_visible=1, is_sellable=1)
+        pages = {'/m/': {'products': [row]}, '/o/ff/': {'product': row}}
+        result, requests, _ = fetch(
+            TaplinkProvider,
+            lambda request: 'window.data = ' + json.dumps({'data': pages[request.url.path]}),
+            {'partial_catalog': True},
+        )
+        self.assertFalse(result.complete)
+        self.assertEqual(result.errors, 0)
+        self.assertEqual([item.source_product_id for item in result.products], ['255'])
+        self.assertEqual([request.url.path for request in requests], ['/robots.txt', '/m/', '/o/ff/'])
 
     def test_tilda_price_options_do_not_become_free_or_false_sale(self):
         row=dict(uid=5,title='Выкройка платья',url='/dress',price=0,gallery=json.dumps([{'img':'/front.jpg'}]),editions=[{'price':'800','priceold':'1000'},{'price':'400','priceold':'400'}])
